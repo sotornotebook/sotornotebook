@@ -120,7 +120,7 @@ function render(){
  $('f').hidden=sample===null;$('talk').hidden=sample===null;
 }
 function setMonth(i){if(i===m){return}m=i;day=i*31+1;render()}
-function fromHash(){const k=/^#m([123])$/.exec(location.hash);if(k){m=+k[1]-1;day=m*31+1}render()}
+function fromHash(){const k=/^#m([123])(-en)?$/.exec(location.hash);if(k){if(k[2])lang='en';m=+k[1]-1;day=m*31+1}render()}
 addEventListener('hashchange',fromHash);
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sol-lang',lang)}catch(e){}hist=[];$('log').replaceChildren();if(ctl)ctl.abort();render()};
 $('day').onchange=e=>{day=+e.target.value;const i=Math.floor((day-1)/31);if(i!==m)m=i;render()};
